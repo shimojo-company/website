@@ -5,8 +5,9 @@
 #
 # 言葉の一覧（1行に1つ。# で始まる行は説明。[名前] の行から下は、その区切りの言葉）を、次の順に探す:
 #   1. 環境変数 NG_WORDS_FILE のファイル
-#   2. <作業フォルダ>/private/git-ng-words.txt（company。Google ドライブへのリンク）
-#   3. 作業フォルダのとなりの company/private/git-ng-words.txt（website から）
+#   2. <作業フォルダ>/private/common/git-ng-words.txt（company。Google ドライブの 00_共通/設定 へのリンク）
+#   3. 作業フォルダのとなりの company/private/common/git-ng-words.txt（website から）
+#   （前の置き場所 private/git-ng-words.txt も探す）
 #   4. 環境変数 GIT_NG_WORDS（一覧の中身そのもの。Codespace では Codespaces のシークレットに入れる）
 # 環境変数 NG_SKIP_SECTIONS（空白区切り。例: "自社"）の区切りは調べない（website は社名を公開してよいため）。
 # 見つかったら 1 で終わる（Git の記録・送信が止まる）。一覧がないときも止める。
@@ -16,7 +17,7 @@ what="${2:-文章}"
 top="$(git rev-parse --show-toplevel)"
 
 list=""
-for f in "$NG_WORDS_FILE" "$top/private/git-ng-words.txt" "$top/../company/private/git-ng-words.txt"; do
+for f in "$NG_WORDS_FILE" "$top/private/common/git-ng-words.txt" "$top/../company/private/common/git-ng-words.txt" "$top/private/git-ng-words.txt" "$top/../company/private/git-ng-words.txt"; do
   if [ -n "$f" ] && [ -f "$f" ]; then list="$f"; break; fi
 done
 tmplist=""
